@@ -14,5 +14,6 @@ Ela permite criar, ler, atualizar e deletar usuários, aplicando **regras de neg
 ## 💻 Pré-requisitos
 
 - Python 3.10 ou superior
-- `pip` instalado
+- FastAPI
+- Uvicorn
 - Recomenda-se criar um **ambiente virtual**
