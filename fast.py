@@ -47,15 +47,18 @@ class Usuario(BaseModel):
             raise ValueError("CPF inválido")
         return v
 
-    @field_validator("telefones", mode="each_item")
-    def telefone_valido(cls, v):
-        if v is None:
-            return v
-        v_formatado = formatar_telefone(v)
+    @field_validator("telefones", mode="before")
+    def telefones_validos(cls, v):
+        if not isinstance(v, list):
+            raise ValueError("Telefones deve ser uma lista")
+        telefones_formatados = []
         padrao = r"^\(\d{2}\)\d{4,5}-\d{4}$"
-        if not re.match(padrao, v_formatado):
-            raise ValueError("Telefone deve estar no formato (XX)XXXXX-XXXX")
-        return v_formatado
+        for tel in v:
+            tel_formatado = formatar_telefone(tel)
+            if not re.match(padrao, tel_formatado):
+                raise ValueError("Telefone deve estar no formato (XX)XXXXX-XXXX")
+            telefones_formatados.append(tel_formatado)
+        return telefones_formatados
 
     @field_validator("data_nascimento", mode="before")
     def data_nascimento_formatada(cls, v):
